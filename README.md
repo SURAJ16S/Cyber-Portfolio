@@ -1,4 +1,4 @@
-# The Bagul Job
+# The Midnight Vault
 
 Portfolio of Suraj Bagul, penetration tester and full-stack developer. It's a cut-paper heist poster: a building you descend floor by floor, with five small hacking challenges, a vault at the bottom, a getaway once you're done, and an arcade of six more games. All portfolio content is readable without playing.
 
@@ -12,7 +12,7 @@ The strip at the top of every page switches between five versions of the portfol
 
 | Page | World | Game | What it teaches |
 | --- | --- | --- | --- |
-| `index.html` | The heist | Five jobs, a vault, a getaway and an arcade | See below |
+| `index.html` | The Midnight Vault, a heist | Five jobs, a vault, a getaway and an arcade | See below |
 | `detective.html` | A black-and-white film, where red is the only colour | Name the thief from a server log. Put a forged letter under the glass. Piece a shredded note together. Find the window that keeps time | Log analysis, spotting phishing, data recovery, spotting beacons |
 | `museum.html` | A gallery of broken things mended with gold | Break and mend every exhibit. Match each flaw to its repair. Throw, glaze and fire your own pot, then drop it. Restore a forgery until its hash matches | Remediation, file integrity |
 | `lighthouse.html` | A carved print of a storm | Turn away the bad ships over three nights. Steer home through rocks only the lamp can show. Build a breakwater in a tank of real waves | Intrusion prevention, logging, rate limiting |

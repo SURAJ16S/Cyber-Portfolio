@@ -495,7 +495,7 @@ const TinySQL = {
     box('#1c0b30', 0, 560, 780, 70);
     g.fillStyle = '#fff0dc';
     g.font = '600 32px "Familjen Grotesk", sans-serif';
-    g.fillText('The Bagul Job', 64, 92);
+    g.fillText('The Midnight Vault', 64, 92);
     g.save(); g.translate(64, 470); g.rotate(-.04); g.fillStyle = '#ffd23f'; g.font = '40px "Dela Gothic One", sans-serif';
     const rw = g.measureText(Job.rank()[0]).width; g.fillRect(0, -44, rw + 44, 66); g.fillStyle = '#2a0f2c'; g.fillText(Job.rank()[0], 22, 3); g.restore();
     g.fillStyle = '#fff0dc';
@@ -509,7 +509,7 @@ const TinySQL = {
     g.font = '600 28px "Familjen Grotesk", sans-serif';
     g.fillText('Issued by Suraj Bagul, penetration tester', 64, 605);
     c.toBlob(b => {
-      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: 'bagul-job-pass.png' });
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: 'midnight-vault-pass.png' });
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     });
