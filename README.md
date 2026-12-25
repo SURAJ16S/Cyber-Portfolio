@@ -4,7 +4,7 @@ Portfolio of Suraj Bagul, penetration tester and full-stack developer. It's a cu
 
 ## Run it
 
-Open `Portfolio-Cyber.html`. There are no dependencies, and nothing to build unless you change the content (see The five worlds). Fonts load from Google Fonts, with system fallbacks.
+Open `index.html`. There are no dependencies, and nothing to build unless you change the content (see The five worlds). Fonts load from Google Fonts, with system fallbacks.
 
 ## The five worlds
 
@@ -12,13 +12,13 @@ The strip at the top of every page switches between five versions of the portfol
 
 | Page | World | Game | What it teaches |
 | --- | --- | --- | --- |
-| `Portfolio-Cyber.html` | The heist | Five jobs, a vault, a getaway and an arcade | See below |
+| `index.html` | The heist | Five jobs, a vault, a getaway and an arcade | See below |
 | `detective.html` | A black-and-white film, where red is the only colour | Name the thief from a server log. Put a forged letter under the glass. Piece a shredded note together. Find the window that keeps time | Log analysis, spotting phishing, data recovery, spotting beacons |
 | `museum.html` | A gallery of broken things mended with gold | Break and mend every exhibit. Match each flaw to its repair. Throw, glaze and fire your own pot, then drop it. Restore a forgery until its hash matches | Remediation, file integrity |
 | `lighthouse.html` | A carved print of a storm | Turn away the bad ships over three nights. Steer home through rocks only the lamp can show. Build a breakwater in a tank of real waves | Intrusion prevention, logging, rate limiting |
 | `lab.html` | A cyber weapons laboratory in ultramarine, carbon black and safety orange | Take a captured weapon apart. Try six hacking gadgets on pretend targets. Break a honeycomb lock that turns. Run three weapons against a network you defend. Defuse a logic bomb. Hold a radar screen. Fight a core war. Use an Enigma, then break it. Shut in a worm. Write a signature | How common gadgets work and what stops them, password length, layered defence, segmentation, reading code, known-plaintext attacks, detection rules |
 
-Facts live in one place. After changing projects, tools, credentials or contact details in `Portfolio-Cyber.html` or `site.js`, run this to rewrite the other four pages (needs Node):
+Facts live in one place. After changing projects, tools, credentials or contact details in `index.html` or `site.js`, run this to rewrite the other four pages (needs Node):
 
 ```
 node tools/build.js
@@ -49,7 +49,7 @@ These belong to the heist.
 
 | File | What it holds |
 | --- | --- |
-| `Portfolio-Cyber.html` | All content and most of the illustrations |
+| `index.html` | All content and most of the illustrations |
 | `assets/style.css` | Colours (top of file), layout, motion |
 | `assets/site.js` | Saved progress, ranks, torch, lift, tool wall, contact form, radio |
 | `assets/scene.js` | The burglar, the scenes between floors, moving posters, the hero, confetti |

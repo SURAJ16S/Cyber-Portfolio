@@ -1,10 +1,10 @@
-/* Writes the four other worlds from the content in Portfolio-Cyber.html.
+/* Writes the four other worlds from the content in index.html.
    Run after changing that page:  node tools/build.js
    Each world's page layout lives in tools/worlds/, its look and motion in assets/worlds/. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
-const page = read('Portfolio-Cyber.html'), site = read('assets/site.js');
+const page = read('index.html'), site = read('assets/site.js');
 
 const one = (re, from = page) => { const m = from.match(re); if (!m) throw Error(`Content not found: ${re}`); return m[1].trim(); };
 const all = (re, from = page) => [...from.matchAll(re)].map(m => m.slice(1));
@@ -14,7 +14,7 @@ const data = {
   lead: one(/<p class="line1">(.*?)<\/p>/), more: one(/<p class="line2">(.*?)<\/p>/),
   proof: all(/<span>(.*?)<\/span>/g, one(/<div class="proof">(.*?)<\/div>/)).flat(),
   projects: all(/<article class="case \w+" id="case-(\w+)"[\s\S]*?<h3>(.*?)<\/h3><p class="kind">(.*?)<\/p><p>(.*?)<\/p><div class="links">(.*?)<\/div>/g)
-    .map(([id, name, kind, text, links]) => ({ id, name, kind, text, links: links.replace('href="#file-', 'href="Portfolio-Cyber.html#file-') })),
+    .map(([id, name, kind, text, links]) => ({ id, name, kind, text, links: links.replace('href="#file-', 'href="index.html#file-') })),
   tools: all(/^\s+\['([^']+)', '([^']+)', `/gm, site).filter(t => t[0] !== 'Empty peg'),
   uses: all(/<span>(.*?)<\/span>/g, one(/<p class="trade">(.*?)<\/p>/)).flat(),
   rank: one(/<div class="big"><b>(.*?)<\/b>/), rankText: one(/<div class="big"><b>.*?<\/b>([\s\S]*?)\n/),
@@ -26,7 +26,7 @@ const data = {
 if (data.projects.length !== 10 || data.tools.length !== 11 || data.stack.length !== 3 || data.feats.length !== 4) throw Error('The heist page changed shape. Check the patterns in tools/build.js.');
 
 const WORLDS = [
-  ['Portfolio-Cyber', 'Heist', '<path d="M3 9c3-3 6-2 9 0 3-2 6-3 9 0 0 6-6 8-9 4-3 4-9 2-9-4z"/><path d="M7 10h2M15 10h2"/>'],
+  ['index', 'Heist', '<path d="M3 9c3-3 6-2 9 0 3-2 6-3 9 0 0 6-6 8-9 4-3 4-9 2-9-4z"/><path d="M7 10h2M15 10h2"/>'],
   ['detective', 'Detective', '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>'],
   ['museum', 'Museum', '<path d="M9 3h6M10 3c0 4-5 5-5 11 0 4 3 7 7 7s7-3 7-7c0-6-5-7-5-11M12 9l-2 4 4 3-2 4"/>'],
   ['lighthouse', 'Lighthouse', '<path d="M9 21l1-13h4l1 13zM9 8h6V4H9zM6 21h12M4 4l3 1M4 8l3-1M20 4l-3 1M20 8l-3-1"/>'],
@@ -46,7 +46,7 @@ for (const [file, name] of WORLDS.slice(1)) {
   if (!fs.existsSync(from)) { console.log('no layout yet:', file); continue; }
   const w = require(from);
   fs.writeFileSync(path.join(ROOT, `${file}.html`), `<!DOCTYPE html>
-<!-- Written by tools/build.js. Edit Portfolio-Cyber.html or tools/worlds/${file}.js, not this file. -->
+<!-- Written by tools/build.js. Edit index.html or tools/worlds/${file}.js, not this file. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -81,5 +81,5 @@ ${(w.scripts || []).map(x => `<script src="assets/worlds/${x}.js"></script>\n`).
 }
 
 /* The heist page only carries the switcher, between two markers. */
-const raw = fs.readFileSync(path.join(ROOT, 'Portfolio-Cyber.html'), 'utf8'), marked = /<!-- worlds -->[\s\S]*?<!-- \/worlds -->/;
-if (marked.test(raw)) { const next = raw.replace(marked, `<!-- worlds -->${nav('Portfolio-Cyber')}<!-- /worlds -->`); if (next !== raw) fs.writeFileSync(path.join(ROOT, 'Portfolio-Cyber.html'), next); }
+const raw = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), marked = /<!-- worlds -->[\s\S]*?<!-- \/worlds -->/;
+if (marked.test(raw)) { const next = raw.replace(marked, `<!-- worlds -->${nav('index')}<!-- /worlds -->`); if (next !== raw) fs.writeFileSync(path.join(ROOT, 'index.html'), next); }
