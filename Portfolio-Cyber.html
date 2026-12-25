@@ -8,10 +8,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://tryhackme.com/badge/; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Suraj Bagul, penetration tester and full-stack developer</title>
-<meta name="description" content="Suraj Bagul is a penetration tester and full-stack developer. See his security tools, certifications and shipped work, then crack five real vulnerabilities to open the vault.">
+<meta name="description" content="Suraj Bagul is a penetration tester and full-stack developer. See his security projects and certifications, then crack five real vulnerabilities to open the vault.">
 <meta property="og:title" content="The Bagul Job">
 <meta property="og:description" content="A penetration tester's portfolio that you have to break into.">
 <meta property="og:type" content="website">
@@ -20,22 +20,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400..700&family=Martian+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/worlds/switch.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to my work</a>
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
+<!-- worlds --><nav class="worlds" aria-label="Choose a world"><b>World</b><a href="Portfolio-Cyber.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6-2 9 0 3-2 6-3 9 0 0 6-6 8-9 4-3 4-9 2-9-4z"/><path d="M7 10h2M15 10h2"/></svg><span>Heist</span></a><a href="detective.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><span>Detective</span></a><a href="museum.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3c0 4-5 5-5 11 0 4 3 7 7 7s7-3 7-7c0-6-5-7-5-11M12 9l-2 4 4 3-2 4"/></svg><span>Museum</span></a><a href="lighthouse.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-13h4l1 13zM9 8h6V4H9zM6 21h12M4 4l3 1M4 8l3-1M20 4l-3 1M20 8l-3-1"/></svg><span>Lighthouse</span></a><a href="lab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 3 4 6 4 9v6H8v-6c0-3 1-6 4-9zM8 13l-4 5v3l4-3M16 13l4 5v3l-4-3M10 21h4"/></svg><span>Weapons lab</span></a></nav><!-- /worlds -->
 <header class="top">
   <a class="me" href="#roof">Suraj Bagul</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#tools">Tools</a><a href="#records">Credentials</a><a href="#desk">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#tools">Tools</a><a href="#records">Credentials</a><a href="#arcade">Arcade</a><a href="#desk">Contact</a></nav>
   <a class="code" href="#vault"><span>Vault code</span><b class="sr" id="codeText">0 of 5 digits found</b><span class="slots" id="slots" aria-hidden="true"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></span></a>
   <button type="button" id="soundBtn" aria-pressed="false">Sound</button>
   <button type="button" id="radioBtn" aria-expanded="false" aria-controls="radio">Radio</button>
 </header>
 
 <nav class="lift" id="lift" aria-label="Floors"><b></b>
-  <a href="#roof" aria-label="Roof: introduction">R</a><a href="#work" aria-label="Floor 4: projects">4</a><a href="#tools" aria-label="Floor 3: security tools">3</a><a href="#records" aria-label="Floor 2: credentials">2</a><a href="#stack" aria-label="Floor 1: development stack">1</a><a href="#desk" aria-label="Ground: contact">G</a><a href="#vault" aria-label="Basement: the vault">B</a>
+  <a href="#roof" aria-label="Roof: introduction">R</a><a href="#work" aria-label="Floor 4: projects">4</a><a href="#tools" aria-label="Floor 3: security tools">3</a><a href="#records" aria-label="Floor 2: credentials">2</a><a href="#stack" aria-label="Floor 1: development stack">1</a><a href="#desk" aria-label="Ground: contact">G</a><a href="#arcade" aria-label="Below ground: the arcade">A</a><a href="#vault" aria-label="Basement: the vault">B</a>
 </nav>
 
 <main>
@@ -47,7 +49,7 @@
     <p class="line1">Penetration tester and full-stack developer. I break into web apps, then build them back stronger.</p>
     <p class="line2">I look for vulnerabilities before adversaries do, and ship secure, scalable systems that don't need finding twice. I'm studying for a B.Tech in Computer Engineering, class of 2027, and looking for a penetration testing role.</p>
     <div class="acts"><a class="btn" href="#job4">Break in</a><a class="btn line" href="#work">Just show me the work</a></div>
-    <div class="proof"><span>CNSP certified</span><span>Top 2% on TryHackMe</span><span>National finalist, Riverathon 2025&#8209;26</span></div>
+    <div class="proof"><span>CNSP certified</span><span>Top 1% on TryHackMe</span><span>National finalist, Riverathon 2025&#8209;26</span></div>
   </div>
   <div class="scene" id="scene">
     <svg viewBox="0 0 760 960" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Poster illustration of a burglar abseiling down a tall building at dusk. A torch beam reveals the rooms inside.">
@@ -56,17 +58,17 @@
         <g id="w4"><path d="M226 0h58v74h-58zM308 0h58v74h-58zM394 0h58v74h-58zM476 0h58v74h-58z"/></g>
         <g id="w4b"><path fill="#2a0f2c" d="M253 0h4v74h-4zM335 0h4v74h-4zM421 0h4v74h-4zM503 0h4v74h-4zM220 74h70v7h-70zM302 74h70v7h-70zM388 74h70v7h-70zM470 74h70v7h-70z"/></g>
       </defs>
-      <g data-depth="18" id="stars" fill="#ffdcd5"></g>
-      <g data-depth="16"><g id="sun"><g id="sunRays"></g><circle r="212" fill="#ffb4a2"/><g id="sunDots"></g></g></g>
-      <g data-depth="13"><path class="cloud c1" fill="#ff6a50" d="M-60 236h250c0-26-34-34-52-22-10-34-66-34-78-2-22-12-48 0-46 12-30-10-70-8-74 12z"/><path class="cloud c2" fill="#ff6a50" d="M470 118h230c2-22-30-28-46-18-12-28-58-28-70 0-20-10-40 0-42 8-30-8-66-6-72 10z"/></g>
+      <g data-depth="18" id="stars" fill="#fff0dc"></g>
+      <g data-depth="16"><g id="sun"><circle class="g7" r="1010"/><circle class="g6" r="800"/><circle class="g5" r="655"/><circle class="g4" r="545"/><circle class="g3" r="455"/><circle class="g2" r="380"/><circle class="g1" r="316"/><circle class="g0" r="262"/><g id="sunRays"></g><circle class="disc" r="212"/><g id="sunDots"></g></g></g>
+      <g data-depth="13"><path class="cloud c1" fill="#ff9a5c" d="M-60 236h250c0-26-34-34-52-22-10-34-66-34-78-2-22-12-48 0-46 12-30-10-70-8-74 12z"/><path class="cloud c2" fill="#ff9a5c" d="M470 118h230c2-22-30-28-46-18-12-28-58-28-70 0-20-10-40 0-42 8-30-8-66-6-72 10z"/></g>
       <path class="sweep s1" fill="#ffd23f" d="M70 820L-40-80h170z"/><path class="sweep s2" fill="#ffd23f" d="M690 820L590-80h170z"/>
-      <g data-depth="10"><path fill="#dd3a22" d="M-260 1060V560h150v-60h70v90h60V470l40-30 40 30v150h70V530h60v530zM600 1060V480h80v-50h60v90h70v-70h210v610z"/><path class="blink" fill="#ffd23f" d="M30 500h12v16H30zM54 540h12v16H54zM-20 620h12v16h-12zM196 560h12v16h-12zM700 450h12v16h-12zM846 480h12v16h-12z"/></g>
-      <path data-depth="5" fill="#b92713" d="M-260 1060V700h180v-50h80v90h60v-60h130v380zM590 1060V650h100v60h60v-90h90v60h180v380z"/>
+      <g data-depth="10"><g class="print far" id="cityFar"><path d="M-260 1060V560h150v-60h70v90h60V470l40-30 40 30v150h70V530h60v530zM600 1060V480h80v-50h60v90h70v-70h210v610z"/></g><path class="blink" fill="#ffd23f" d="M30 500h12v16H30zM54 540h12v16H54zM-20 620h12v16h-12zM196 560h12v16h-12zM700 450h12v16h-12zM846 480h12v16h-12z"/></g>
+      <g data-depth="5"><g class="print near" id="cityNear"><path d="M-260 1060V700h180v-50h80v90h60v-60h130v380zM590 1060V650h100v60h60v-90h90v60h180v380z"/></g><g id="cityLamps" fill="#ffd23f"></g></g>
       <circle id="glow" cx="380" cy="410" r="112" fill="#ffd23f"/>
       <!-- tower -->
-      <path fill="#43204a" d="M200 190h360v770H200z"/>
-      <path fill="#190819" d="M560 190l88 34v736h-88z"/>
-      <path fill="#371940" d="M208 222h14v9h-14zM292 330h14v9h-14zM370 212h20v9h-20zM540 352h14v9h-14zM206 452h14v9h-14zM456 462h14v9h-14zM290 572h16v9h-16zM540 586h14v9h-14zM372 692h14v9h-14zM206 700h14v9h-14z"/><path fill="#2a0f2c" d="M284 138h66v34h-66z"/><path fill="#f2472d" d="M292 146h50v5h-50zM292 156h50v5h-50z"/>
+      <path fill="#33307f" d="M200 190h360v770H200z"/><path fill="#ff9a5c" d="M200 196h7v634h-7z"/>
+      <path fill="#191645" d="M560 190l88 34v736h-88z"/>
+      <path fill="#28266a" d="M211 222h14v9h-14zM292 330h14v9h-14zM370 212h20v9h-20zM540 352h14v9h-14zM206 452h14v9h-14zM456 462h14v9h-14zM290 572h16v9h-16zM540 586h14v9h-14zM372 692h14v9h-14zM206 700h14v9h-14z"/><path fill="#2a0f2c" d="M284 138h66v34h-66z"/><path fill="#f2472d" d="M292 146h50v5h-50zM292 156h50v5h-50z"/>
       <path fill="#2a0f2c" d="M186 172h388v24H186zM574 172l88 34v24l-88-34z"/>
       <path fill="#2a0f2c" d="M420 172l10-50h86l10 50zM424 70h98v56h-98zM473 34l58 38H415zM250 172V96h5v76zM232 112h42v5h-42zM238 130h30v5h-30z"/>
       <path fill="#190819" d="M488 70h34v56h-34z"/>
@@ -80,16 +82,16 @@
       <g class="win" data-f="2"><use href="#w4" y="484"/></g><use href="#w4b" y="484"/>
       <g class="win" data-f="1"><use href="#w4" y="604"/></g><use href="#w4b" y="604"/>
       <path class="win" data-f="0" d="M226 738h140v92H226zM476 738h58v62h-58z"/>
-      <path fill="#f2472d" d="M214 716h164l10 20H204z"/><path fill="#ffdcd5" d="M237 716h23l-3 20h-27zM284 716h23v20h-25zM331 716h23l8 20h-27z"/>
+      <path fill="#f2472d" d="M214 716h164l10 20H204z"/><path fill="#fff0dc" d="M237 716h23l-3 20h-27zM284 716h23v20h-25zM331 716h23l8 20h-27z"/>
       <path fill="#2a0f2c" d="M388 728h70v102h-70z"/><circle cx="446" cy="782" r="4" fill="#ffd23f"/>
       <!-- street -->
-      <path fill="#190819" d="M-200 830h1160v130H-200z"/><path fill="#f2472d" d="M-200 830h1160v6H-200z"/>
+      <path fill="#1c0b30" d="M-1700 830h2900v400H-1700z"/><path fill="#ff9a5c" d="M-1700 830h2900v6H-1700z"/>
       <path fill="#ffd23f" opacity=".4" d="M34 654h44l50 176H-16z"/><path fill="#190819" d="M16 832V660c0-30 46-34 50-12h-9c-6-10-32-8-32 12v172z"/><path fill="#190819" d="M36 644h40l8 12H28z"/>
-      <g><path fill="#ffdcd5" d="M580 766h114v72H580z"/><path fill="#f2472d" d="M694 784h28l18 28v26h-46z"/><path fill="#190819" d="M703 791h15l12 19h-27z"/><path fill="#cf3019" d="M580 824h160v14H580z"/><circle cx="610" cy="840" r="14" fill="#2a0f2c"/><circle cx="708" cy="840" r="14" fill="#2a0f2c"/><circle cx="610" cy="840" r="5" fill="#ffd23f"/><circle cx="708" cy="840" r="5" fill="#ffd23f"/><text x="637" y="791" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="14" fill="#2a0f2c">Just normal</text><text x="637" y="810" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="14" fill="#2a0f2c">flowers</text></g>
+      <g><path fill="#fff0dc" d="M580 766h114v72H580z"/><path fill="#f2472d" d="M694 784h28l18 28v26h-46z"/><path fill="#190819" d="M703 791h15l12 19h-27z"/><path fill="#cf3019" d="M580 824h160v14H580z"/><circle cx="610" cy="840" r="14" fill="#2a0f2c"/><circle cx="708" cy="840" r="14" fill="#2a0f2c"/><circle cx="610" cy="840" r="5" fill="#ffd23f"/><circle cx="708" cy="840" r="5" fill="#ffd23f"/><text x="637" y="791" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="14" fill="#2a0f2c">Just normal</text><text x="637" y="810" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="14" fill="#2a0f2c">flowers</text></g>
       <g class="car"><path fill="#ffd23f" opacity=".45" d="M118 896l190-26v62z"/><path fill="#f2472d" d="M0 886h26l15-18h44l17 18h18v20H0z"/><path fill="#190819" d="M46 873h17v13H36zM68 873h14l11 13H68z"/><circle cx="26" cy="907" r="10" fill="#2a0f2c"/><circle cx="94" cy="907" r="10" fill="#2a0f2c"/></g>
       <!-- rooms, seen only by torchlight -->
       <g clip-path="url(#beam)">
-        <path fill="#ffdcd5" d="M200 196h360v764H200z"/>
+        <path fill="#fff0dc" d="M200 196h360v764H200z"/>
         <path fill="#ffd23f" d="M200 356h360v114H200zM200 596h360v114H200z"/>
         <path fill="#2a0f2c" d="M200 344h360v12H200zM200 464h360v12H200zM200 584h360v12H200zM200 704h360v12H200zM200 824h360v12H200z"/>
         <!-- 4: case room -->
@@ -119,43 +121,140 @@
 <!-- FLOOR 4: PROJECTS -->
 <section id="work" data-floor>
   <div class="band pinkb"><div class="in">
-    <div class="floor"><span class="plate" aria-label="Floor 4">4</span><div><h2>The case room</h2><p>Security tools I've built and production apps I've hardened. Every floor is open, so read what you like. The locked things are for fun.</p></div></div>
+    <div class="floor has" data-prop="board"><span class="plate" aria-label="Floor 4">4</span><div><h2>The case room</h2><p>Ten projects for breaking in, keeping people out and staying private. Every floor is open, so read what you like. The locked things are for fun.</p></div></div>
   </div></div>
   <div class="sheet">
+    <article class="case redb" id="case-ids" data-names="nextgen-ids-ips ids ips next-gen aegis">
+      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0b4650" d="M0 0h400v400H0z"/><circle cx="318" cy="60" r="44" fill="#ff9a5c"/><path fill="#a9dfcb" d="M0 84h34V56h48v28h44V56h48v28h52V56h48v28h44V56h48v28h34v256H0z"/><path fill="#7cc4b0" d="M18 128h42v16H18zM330 118h48v16h-48zM16 236h50v16H16zM336 262h44v16h-44zM40 296h36v14H40zM322 200h30v14h-30zM0 326h400v14H0z"/><g class="glare"><path fill="#2a0f2c" d="M88 176v-36a32 32 0 0 1 64 0v36zM248 176v-36a32 32 0 0 1 64 0v36z"/><circle cx="126" cy="152" r="13" fill="#ffd23f"/><circle cx="274" cy="152" r="13" fill="#ffd23f"/></g><path class="brow" fill="#7cc4b0" d="M76 104l88 26v-34H76z"/><path class="brow b2" fill="#7cc4b0" d="M324 104l-88 26v-34h88z"/><path fill="#ff9a5c" d="M116 340h168l58 60H58z"/><path fill="#2a0f2c" d="M102 340v-56a98 88 0 0 1 196 0v56z"/><path fill="#ffd23f" d="M116 340v-54a84 76 0 0 1 168 0v54z"/><g class="pkt ok"><path fill="#fff0dc" d="M-36-24h72v48h-72z"/><path fill="none" stroke="#2a0f2c" stroke-width="5" d="M-34-21L0 6l34-27"/></g><g class="pkt bad"><path fill="#f2472d" d="M-36-24h72v48h-72z"/><path fill="none" stroke="#2a0f2c" stroke-width="7" d="M-12-12l24 24M12-12l-24 24"/></g><clipPath id="mouth"><path d="M116 340v-54a84 76 0 0 1 168 0v54z"/></clipPath><g clip-path="url(#mouth)"><path class="teeth" fill="#2a0f2c" d="M116 200h168v24H116zM122 200h16v114l-8 18-8-18zM150 200h16v114l-8 18-8-18zM178 200h16v114l-8 18-8-18zM206 200h16v114l-8 18-8-18zM234 200h16v114l-8 18-8-18zM262 200h16v114l-8 18-8-18zM116 262h168v14H116z"/></g></svg></div>
+      <div class="txt"><h3>NextGen IDS/IPS</h3><p class="kind">Team project. Go, eBPF, Python, MLflow</p><p>It sits in the traffic and decides who gets in. A Go engine reads HTTP, DNS, SSH, FTP, TLS and database traffic, asks machine-learning models for a risk score, and blocks attackers with nftables or eBPF/XDP. In our last benchmark it caught 95.4% of 765 attacks and wrongly flagged 2.1% of normal requests.</p><div class="links"><a href="#file-ids">Open the case file</a><span>Private repository</span></div></div>
+    </article>
     <article class="case sunb" id="case-ultimacon" data-names="ultimacon">
-      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f2472d" d="M0 0h400v400H0z"/><g id="rays" stroke="#2a0f2c" stroke-width="5"></g><g id="pulses" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"></g><path fill="#ffdcd5" d="M50 200q150-135 300 0-150 135-300 0z"/><clipPath id="lids"><path d="M50 200q150-135 300 0-150 135-300 0z"/></clipPath><g clip-path="url(#lids)"><g id="pupil"><circle cx="200" cy="200" r="62" fill="#2a0f2c"/><circle cx="200" cy="200" r="27" fill="#ffd23f"/><path fill="#ffdcd5" d="M216 162h20v20h-20z"/></g></g></svg></div>
-      <div class="txt"><h3>Ultimacon</h3><p class="kind">Reconnaissance framework</p><p>One pipeline chaining 25+ tools, including Amass, Nuclei and ffuf, from passive OSINT through to active enumeration. It handles WAF and CDN evasion and cloud bucket auditing, streams to a real-time Socket.io dashboard, and writes compliance-checked audit reports.</p><a href="https://github.com/SURAJ16S/Ultimacon" target="_blank" rel="noopener">Ultimacon on GitHub</a></div>
+      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0e6f6c" d="M0 0h400v400H0z"/><g id="rays" stroke="#2a0f2c" stroke-width="5"></g><g id="pulses" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"></g><path fill="#fff0dc" d="M50 200q150-135 300 0-150 135-300 0z"/><clipPath id="lids"><path d="M50 200q150-135 300 0-150 135-300 0z"/></clipPath><g clip-path="url(#lids)"><g id="pupil"><circle cx="200" cy="200" r="66" fill="#f2472d"/><circle cx="200" cy="200" r="46" fill="#8a1c5c"/><circle cx="200" cy="200" r="28" fill="#2a0f2c"/><path fill="#fff0dc" d="M216 162h20v20h-20z"/></g></g></svg></div>
+      <div class="txt"><h3>Ultimacon</h3><p class="kind">Reconnaissance framework, Python</p><p>One run drives Amass, Subfinder, Nmap, ffuf, Nuclei and more, from passive OSINT to active scanning. It looks for open cloud buckets and subdomain takeovers, streams to a live dashboard, and checks that you have permission before it starts.</p><div class="links"><a href="https://github.com/SURAJ16S/Ultimacon" target="_blank" rel="noopener">Ultimacon on GitHub</a></div></div>
     </article>
-    <article class="case plumb" id="case-arbiter" data-names="arbiter arbiter-nexus arbitar">
-      <div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ffd23f" d="M0 0h400v300H0z"/><g fill="#f2472d"><path class="shot a1" d="M-80 24h280V10l44 22-44 22V40H-80z"/><path class="shot a2" d="M-80 76h280V62l44 22-44 22V92H-80z"/><path class="shot a3" d="M-80 212h280v-14l44 22-44 22v-14H-80z"/><path class="shot a4" d="M-80 264h280v-14l44 22-44 22v-14H-80z"/></g><path fill="#2a0f2c" d="M250 0h44v126h-44zM250 174h44v126h-44z"/><path fill="#190819" d="M294 0h16v126h-16zM294 174h16v126h-16z"/><path class="through" fill="#2a0f2c" d="M-300 140h630v-20l62 30-62 30v-20h-630z"/></svg></div>
-      <div class="txt"><h3>Arbiter Nexus</h3><p class="kind">High-speed WAPT engine</p><p>An async Python core (asyncio, aiohttp) sustaining 5,000+ requests a second. A custom fuzzer and wordlist manager surface hidden endpoints, broken access control and IDOR in production-like environments.</p><a href="https://github.com/SURAJ16S/Arbitar-Nexus" target="_blank" rel="noopener">Arbiter Nexus on GitHub</a></div>
+    <article class="case indigob" id="case-jwt" data-names="jwt-studio jwt">
+      <div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ffb0b5" d="M0 0h400v300H0z"/><path fill="#ff98a0" d="M0 0l400 90v60L0 30zM0 170l400 90v40H290L0 235z"/><text x="313" y="158" text-anchor="middle" font-family="Martian Mono,monospace" font-weight="700" font-size="22" fill="#2a0f2c">none</text><path fill="#f2472d" d="M34 98h104v104H34v-12a10 10 0 0 0 0-20v-14a10 10 0 0 0 0-20v-14a10 10 0 0 0 0-16z"/><path fill="#fff0dc" d="M56 122h60v9H56zM56 143h38v9H56zM56 164h52v9H56z"/><path fill="#5b2a94" d="M148 98h104v104H148z"/><path fill="#fff0dc" d="M168 118h64v9h-64zM168 137h44v9h-44zM168 156h64v9h-64zM168 175h30v9h-30z"/><circle cx="143" cy="190" r="6" fill="#2a0f2c"/><circle cx="257" cy="190" r="6" fill="#2a0f2c"/><g class="stub"><path fill="#8fcfe0" d="M262 98h104v8a10 10 0 0 0 0 20v14a10 10 0 0 0 0 20v14a10 10 0 0 0 0 20v8H262z"/><circle cx="313" cy="148" r="31" fill="#33307f"/><path fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M293 156c8-26 16-26 14-8s8 14 11 2 8-6 14 0"/><path fill="#33307f" d="M296 172l-8 22 13-6 9 8 4-20zM330 172l8 22-13-6-9 8-4-20z"/></g></svg></div>
+      <div class="txt"><h3>JWT Studio</h3><p class="kind">Token security lab, TypeScript</p><p>Paste a token to decode it, score it and see how it could be attacked. Then forge test tokens for alg:none, key confusion and privilege escalation, with the fix for each. Nothing leaves your browser.</p><div class="links"><a href="https://jwt-studio.vercel.app" target="_blank" rel="noopener">Open JWT Studio</a><a href="https://github.com/SURAJ16S/JWT-Studio" target="_blank" rel="noopener">Code on GitHub</a></div></div>
     </article>
-    <article class="case redb" id="case-sartthi" data-names="sartthi sartthi-pm">
-      <div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#2a0f2c" d="M0 0h400v300H0z"/><path fill="#f2472d" d="M0 262h400v38H0z"/><g id="roller"><circle cx="200" cy="146" r="106" fill="none" stroke="#ffd23f" stroke-width="24"/><g id="spokes" stroke="#ffd23f" stroke-width="10"></g><circle cx="200" cy="146" r="27" fill="#ffdcd5"/></g></svg></div>
-      <div class="txt"><h3>Sartthi PM System</h3><p class="kind">Production web platform</p><p>Scalable, responsive components for an organisation-wide, AI-driven productivity ecosystem. I ran systematic WAPT across the OWASP and API Top 10, and fixed BOLA, IDOR and SQL injection before launch.</p><a href="https://sartthi.com/" target="_blank" rel="noopener">Visit sartthi.com</a></div>
+    <article class="case pinkb" id="case-arcanum" data-names="arcanum">
+      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#8a1c5c" d="M0 0h400v400H0z"/><g id="lattice" fill="#c2507c" stroke="#a93268" stroke-width="3"></g><path fill="#2a0f2c" d="M66 124h276v178H196l-62 62v-62H66z"/><path fill="#fff0dc" d="M56 110h276v178H186l-62 62v-62H56z"/><path fill="#ff9a5c" d="M226 108h108v84l-20-14-6-26-26-4-8-24-34 2z"/><path fill="#2a0f2c" d="M240 108h94v68l-14-10-6-24-26-4-8-24-34 2z"/><path fill="#8a1c5c" d="M252 106h84v58l-10-6-6-24-26-4-8-20-34 2z"/><path class="flame f1" fill="#f2472d" d="M262 122c-26-32-8-58 6-90 6 26 30 38 26 64-2 14-10 24-20 30z"/><path class="flame f2" fill="#ff9a5c" d="M304 144c-24-26-8-56 8-84 4 26 28 36 24 62-2 14-10 20-18 26z"/><path class="flame f3" fill="#ffd23f" d="M284 134c-14-20-4-34 6-54 4 16 18 26 14 40-2 8-8 14-12 16z"/><path class="flame f1" fill="#ffd23f" d="M326 170c-14-16-4-32 6-48 2 16 16 22 14 36-2 8-6 12-10 14z"/><circle cx="180" cy="178" r="32" fill="#2a0f2c"/><path fill="#2a0f2c" d="M168 196h24l14 62h-52z"/><text id="fuse" x="292" y="266" text-anchor="middle" font-family="Martian Mono,monospace" font-weight="700" font-size="24" fill="#f2472d">2:00</text></svg></div>
+      <div class="txt"><h3>Arcanum</h3><p class="kind">Private messenger prototype, TypeScript</p><p>Messages are encrypted twice with AES-256-GCM in the browser, and burn off the screen after two minutes. The hybrid Kyber-768 and ECDH key exchange is written, and still has to be wired into live chats.</p><div class="links"><a href="#file-arcanum">Open the case file</a><span>Private repository</span></div></div>
     </article>
-    <article class="case pinkb" id="case-botam" data-names="botam botam-aparel">
-      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#43204a" d="M0 0h400v400H0z"/><g class="swing"><path fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round" d="M200 92V74c0-14 24-12 24-30s-26-24-36-6M200 92L96 148h208z"/><path fill="#f2472d" d="M142 124l-92 56 34 70 38-20v150h156V230l38 20 34-70-92-56c-22 34-94 34-116 0z"/><path fill="#cf3019" d="M248 380h30V230l38 20 34-70-54-33-48 60z"/><path class="shackle" fill="none" stroke="#2a0f2c" stroke-width="11" d="M178 258v-22c0-30 44-30 44 0v22"/><path fill="#2a0f2c" d="M162 254h76v62h-76z"/><path fill="#ffd23f" d="M195 274h10v24h-10z"/></g></svg></div>
-      <div class="txt"><h3>Botam Aparel</h3><p class="kind">MERN e-commerce</p><p>A RESTful commerce platform hardened against XSS, CSRF and SQL injection, with JWT-based auth and PCI-DSS-aligned payment handling for customer transaction data.</p><a href="https://ecom.sartthi.com" target="_blank" rel="noopener">Visit ecom.sartthi.com</a></div>
+    <article class="case peachb" id="case-ctrlio" data-names="ctrlio">
+      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#8fcfe0" d="M0 0h400v400H0z"/><path fill="#6fbcd3" d="M0 300l400-70v170H0z"/><g fill="none" stroke="#2a0f2c" stroke-width="12"><path class="wave w1" d="M168 92a46 46 0 0 1 64 0"/><path class="wave w2" d="M142 66a82 82 0 0 1 116 0"/><path class="wave w3" d="M116 40a119 119 0 0 1 168 0"/></g><g class="tilt"><path fill="#2a0f2c" d="M46 128h308v156H46z"/><path fill="#0e6f6c" d="M78 142h244v128H78z"/><path fill="#0b4650" d="M200 142h122v128H200z"/><path fill="#fff0dc" d="M118 172h24v24h24v24h-24v24h-24v-24H94v-24h24z"/><circle cx="276" cy="178" r="13" fill="#ffd23f"/><circle cx="276" cy="236" r="13" fill="#a9dfcb"/><circle cx="247" cy="207" r="13" fill="#ffb0b5"/><circle cx="305" cy="207" r="13" fill="#f2472d"/><path class="shackle" fill="none" stroke="#fff0dc" stroke-width="8" d="M186 204v-14c0-20 28-20 28 0v14"/><path fill="#ffd23f" d="M176 200h48v38h-48z"/><path fill="#2a0f2c" d="M197 210h6v18h-6z"/><path fill="#2a0f2c" d="M20 320l6-92c2-28 34-34 48-20l34 6c18 4 16 26-2 26l-22-2-2 46 28 36z"/><path fill="#2a0f2c" d="M380 320l-6-92c-2-28-34-34-48-20l-34 6c-18 4-16 26 2 26l22-2 2 46-28 36z"/><path fill="#fff0dc" d="M8 312h112l-14 128H-20z"/><path fill="#2a0f2c" d="M4 334h114l-3 22H0zM-4 378h117l-3 22H-10z"/><path fill="#fff0dc" d="M392 312H280l14 128h126z"/><path fill="#2a0f2c" d="M396 334H282l3 22h115zM404 378H287l3 22h120z"/></g></svg></div>
+      <div class="txt"><h3>Ctrlio</h3><p class="kind">Encrypted remote input, Kotlin and Rust</p><p>Turns an Android phone into a gamepad, keyboard and mouse for a Windows PC. Anything that can type on your PC needs a real lock, so pairing uses X25519, every packet uses ChaCha20-Poly1305, and replayed packets are dropped.</p><div class="links"><a href="https://github.com/SURAJ16S/ctrlio" target="_blank" rel="noopener">Ctrlio on GitHub</a></div></div>
     </article>
-    <article class="case plumb" id="case-ip" data-names="ip-changer proxy rotator proxy-rotator">
-      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ffdcd5" d="M0 0h400v400H0z"/><g id="ring"><circle cx="200" cy="190" r="138" fill="none" stroke="#f2472d" stroke-width="14" stroke-dasharray="72 72.5"/><g id="masks"></g></g><path id="mask" fill="#2a0f2c" d="M130 178c0-28 34-30 70-14 36-16 70-14 70 14 0 34-46 44-70 18-24 26-70 16-70-18z"/><path fill="#ffd23f" d="M150 176q18-12 34 4-18 12-34-4zM250 176q-18-12-34 4 18 12 34-4z"/><text id="ipText" x="200" y="250" text-anchor="middle" font-family="Martian Mono,monospace" font-weight="700" font-size="20" fill="#2a0f2c">203.0.113.7</text></svg></div>
-      <div class="txt"><h3>Automatic Proxy Rotator</h3><p class="kind">Bash, redsocks, iptables</p><p>Transparent proxying at the OS level. It rotates IPs through the Webshare.io API every 5 minutes, which keeps high-speed WAPT runs clear of rate limits.</p><a href="https://github.com/SURAJ16S/IP-Changer" target="_blank" rel="noopener">IP-Changer on GitHub</a></div>
+    <article class="case tealb" id="case-neo" data-names="open-neo neo">
+      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#1b0c3f" d="M0 0h400v400H0z"/><path fill="#33307f" d="M0 262l400-60v198H0z"/><g id="orb"></g><g class="switch"><path class="rail" d="M148 284h104v44H148z"/><path class="knob" fill="#fff0dc" d="M154 290h38v32h-38z"/></g><path class="hand" fill="#fff0dc" stroke="#2a0f2c" stroke-width="5" stroke-linejoin="round" d="M0 0l46 38-20 3 12 25-12 6-12-26-14 14z"/></svg></div>
+      <div class="txt"><h3>Open Neo</h3><p class="kind">Local voice assistant, Rust</p><p>It can use your PC for you, so it starts with its hands tied. Actions are off by default, 14 permission groups decide what needs asking, and text it reads from the web isn't trusted. Each action goes into a log that shows tampering.</p><div class="links"><a href="https://github.com/SURAJ16S/Open-Neo" target="_blank" rel="noopener">Open Neo on GitHub</a></div></div>
     </article>
-    <article class="case sunb" id="case-port" data-names="port-scanner port_scanner scanner">
-      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f2472d" d="M0 0h400v400H0z"/><g id="doors"></g></svg></div>
-      <div class="txt"><h3>Fast Port Scanner</h3><p class="kind">Python, sockets, threads</p><p>A high-speed scanner for IPv4 ranges. Memory-efficient generators and concurrent thread management cut the scan time.</p><a href="https://github.com/SURAJ16S/Port_Scanner" target="_blank" rel="noopener">Port_Scanner on GitHub</a></div>
+    <article class="case sunb" id="case-scrawlly" data-names="scrawlly">
+      <div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0e6f6c" d="M0 0h400v300H0z"/><path fill="#0b4650" d="M0 0h150L0 130zM400 300H230l170-120z"/><g id="web" fill="none" stroke="#fff0dc" stroke-width="3" stroke-linejoin="round"></g><g class="caught"><path fill="#fff0dc" d="M46 108h62v42H46z"/><path fill="#2a0f2c" d="M46 108h62L77 134z"/></g><g class="caught k2"><path fill="#ffd23f" d="M92 180h54v40H92z"/><text x="119" y="209" text-anchor="middle" font-family="Martian Mono,monospace" font-weight="700" font-size="26" fill="#2a0f2c">@</text></g><g class="caught k3"><path fill="#ffb0b5" d="M176 84h50v36h-50z"/><path fill="#2a0f2c" d="M184 93h34v5h-34zM184 104h22v5h-22z"/></g><g class="spider"><path fill="none" stroke="#2a0f2c" stroke-width="4" d="M300-160V120"/><g fill="none" stroke="#2a0f2c" stroke-width="8" stroke-linejoin="round"><path d="M284 138l-34-26-16 24M282 150l-42-6-14 26M284 162l-34 14-4 30M290 172l-18 28 6 24M316 138l34-26 16 24M318 150l42-6 14 26M316 162l34 14 4 30M310 172l18 28-6 24"/></g><circle cx="300" cy="140" r="38" fill="#2a0f2c"/><path fill="#f2472d" d="M288 112h24l-9 14 9 14h-24l9-14z"/><circle cx="300" cy="184" r="21" fill="#2a0f2c"/><circle cx="291" cy="188" r="6" fill="#ffd23f"/><circle cx="309" cy="188" r="6" fill="#ffd23f"/></g></svg></div>
+      <div class="txt"><h3>Scrawlly</h3><p class="kind">OSINT crawler, Python</p><p>Finds public contact details across websites, GitHub and LinkedIn. It follows every internal link, reads commit patches for author emails, and saves each finding the moment it lands.</p><div class="links"><a href="https://github.com/SURAJ16S/Scrawlly" target="_blank" rel="noopener">Scrawlly on GitHub</a></div></div>
+    </article>
+    <article class="case roseb" id="case-rabbit" data-names="white-rabbit whiterabbit rabbit">
+      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f2472d" d="M0 0h400v400H0z"/><circle cx="200" cy="230" r="164" fill="#d93a22"/><path class="ear e1" fill="#fff0dc" d="M168 200C112 150 104 50 132 12c44 28 66 104 62 176z"/><path class="ear e1" fill="#ffb0b5" d="M166 176c-32-36-38-98-26-130 24 26 38 78 38 122z"/><path class="ear e2" fill="#fff0dc" d="M232 200c56-50 64-150 36-188-44 28-66 104-62 176z"/><path class="ear e2" fill="#ffb0b5" d="M234 176c32-36 38-98 26-130-24 26-38 78-38 122z"/><path fill="#33307f" d="M70 400c10-60 60-84 130-84s120 24 130 84z"/><path fill="#fff0dc" d="M112 246c0-54 38-88 88-88s88 34 88 88-38 88-88 88-88-34-88-88z"/><path fill="#ffd23f" d="M200 346l-44-24v48zM200 346l44-24v48z"/><circle cx="200" cy="346" r="11" fill="#f2472d"/><g class="wink"><circle cx="164" cy="238" r="14" fill="#2a0f2c"/><circle cx="169" cy="233" r="5" fill="#fff0dc"/></g><circle cx="238" cy="238" r="14" fill="#f2472d"/><circle cx="243" cy="233" r="5" fill="#fff0dc"/><path fill="none" stroke="#2a0f2c" stroke-width="6" d="M208 226v-18h18M250 208h18v18M268 250v18h-18M226 268h-18v-18"/><path class="scan" fill="#2a0f2c" d="M204 236h68v4h-68z"/><path fill="#8a1c5c" d="M188 270h24l-12 13z"/><path fill="none" stroke="#2a0f2c" stroke-width="5" stroke-linecap="round" d="M200 283v9m-16 8c8 6 14 2 16-8 2 10 8 14 16 8"/><path fill="none" stroke="#2a0f2c" stroke-width="13" d="M112 246c-6-120 182-120 176 0"/><path fill="#2a0f2c" d="M96 222h30v54H96zM274 222h30v54h-30z"/><path fill="none" stroke="#2a0f2c" stroke-width="7" d="M110 272c4 38 30 44 54 42"/><path fill="#ffd23f" d="M158 304h26v18h-26z"/></svg></div>
+      <div class="txt"><h3>White Rabbit</h3><p class="kind">Pentest desk assistant, Python</p><p>Keeps your hands on the test. It reads the text off any window, virtual machines included, keeps your list of goals, and takes spoken commands. Speech recognition and OCR both run on your own machine.</p><div class="links"><a href="#file-rabbit">Open the case file</a><span>Private repository</span></div></div>
+    </article>
+    <article class="case magb" id="case-ip" data-names="ip-changer proxy rotator proxy-rotator">
+      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#a9dfcb" d="M0 0h400v400H0z"/><g id="ring"><circle cx="200" cy="190" r="138" fill="none" stroke="#0e6f6c" stroke-width="14" stroke-dasharray="72 72.5"/><g id="masks"></g></g><path id="mask" fill="#2a0f2c" d="M130 178c0-28 34-30 70-14 36-16 70-14 70 14 0 34-46 44-70 18-24 26-70 16-70-18z"/><path fill="#ffd23f" d="M150 176q18-12 34 4-18 12-34-4zM250 176q-18-12-34 4 18 12 34-4z"/><text id="ipText" x="200" y="250" text-anchor="middle" font-family="Martian Mono,monospace" font-weight="700" font-size="20" fill="#2a0f2c">203.0.113.7</text></svg></div>
+      <div class="txt"><h3>IP-Changer</h3><p class="kind">Proxy rotator, Bash, redsocks, iptables</p><p>Sends a Linux machine's TCP traffic through a new proxy every five minutes, and never the same one twice in a row. Local network traffic stays direct, and one script puts everything back.</p><div class="links"><a href="https://github.com/SURAJ16S/IP-Changer" target="_blank" rel="noopener">IP-Changer on GitHub</a></div></div>
+    </article>
+    <article class="case peachb" id="case-port" data-names="port-scanner port_scanner scanner">
+      <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#33307f" d="M0 0h400v400H0z"/><g id="doors"></g></svg></div>
+      <div class="txt"><h3>Port Scanner</h3><p class="kind">Python, standard library only</p><p>Knocks on any range of ports, all 65,535 by default, with 500 threads and nothing to install. Open ports can print the moment they answer.</p><div class="links"><a href="https://github.com/SURAJ16S/Port_Scanner" target="_blank" rel="noopener">Port Scanner on GitHub</a></div></div>
     </article>
   </div>
-  <div class="band pinkb"><div class="in"><ul class="minor">
-    <li data-names="subdomain-finder subdomain"><strong>Subdomain Finder and Sorter</strong><span>A command-line tool that checks subdomains and sorts them by status code, built for spotting takeover risk.</span><a href="https://github.com/SURAJ16S" target="_blank" rel="noopener">GitHub</a></li>
-    <li data-names="deadstock deadstock-mgmt"><strong>Deadstock Management System</strong><span>An inventory app adopted by my college, with role-based access control and real-time tracking.</span><a href="https://github.com/borudeyash1/deadstock-management" target="_blank" rel="noopener">GitHub</a></li>
-    <li data-names="quizmesh"><strong>QuizMesh</strong><span>An offline-first live quiz platform that runs on a LAN over WebSockets, with an analytics dashboard for the host.</span><em>No public repo</em></li>
-    <li data-names="hostellers-sahayak hostellers sahayak"><strong>Hostellers Sahayak</strong><span>Grievances and location-verified attendance for hostels, built to block proxy check-ins.</span><a href="https://github.com/ByteNinjaSmit/student-sahayyak" target="_blank" rel="noopener">GitHub</a></li>
-  </ul></div></div>
-  <div class="band plumb dark"><div class="in job" id="job4" data-room="4">
+  <div class="band midb files" id="files"><div class="in">
+    <h3 class="fh">The sealed files</h3><p class="fp">These three repositories are private, so here is what's inside. Each file has a small working copy to play with.</p>
+
+    <details class="file mintb" id="file-ids" open>
+      <summary><span class="tab">NextGen IDS/IPS</span><span class="strip">Team of four. Go, eBPF, Python, Node, React</span></summary>
+      <div class="paper">
+        <div class="fa"><h4>From 21% to 95%</h4>
+          <p>We ran GoTestWAF against the live engine: 765 attacks and 143 ordinary requests, in watch-only mode. The first run caught one attack in five. Encoded payloads and large request bodies went straight past the rules.</p>
+          <p>So now each request is decoded before it's checked, the whole body is read, and the models look for what the rules miss.</p></div>
+        <ol class="runs" aria-label="Attacks caught in four benchmark runs">
+          <li class="r1"><b>21%</b><i></i><span>Rules only</span><small>5.6% false alarms</small></li>
+          <li class="r2"><b>38.8%</b><i></i><span>Models added</span><small>7% false alarms</small></li>
+          <li class="r3"><b>76.2%</b><i></i><span>Requests decoded first</span><small>8.4% false alarms</small></li>
+          <li class="r4"><b>95.4%</b><i></i><span>More rules, two fixed</span><small>2.1% false alarms</small></li>
+        </ol>
+        <p class="caveat">Some rules were written with these tests in view, so expect a lower score on other traffic.</p>
+        <div class="play2">
+          <div class="how"><h4>Try to get blocked</h4><p>This uses the engine's own scoring. Clear attacks get the connection cut. At 100 points your address is blocked.</p><p>Points halve every two minutes. Repeating a trick within ten seconds earns less, and mixing tricks earns more.</p><ol class="ledger" id="ipsLog" aria-label="Last five requests"></ol></div>
+          <div class="rig" id="ips"><svg class="meter" viewBox="0 0 300 74" role="img" aria-label="Risk score. Connections are cut from 40 points and addresses blocked at 100."><path class="track" d="M0 18h300v26H0z"/><rect id="ipsFill" y="18" width="0" height="26"/><path class="marks" d="M96 10v42M240 10v42"/><text x="96" y="68" text-anchor="middle">40 cut</text><text x="240" y="68" text-anchor="middle">100 blocked</text></svg>
+            <p class="risk">Risk <b id="ipsScore">0</b></p>
+            <div class="sends"><button type="button" data-send="page">Open a page</button><button type="button" data-send="sqli">SQL injection</button><button type="button" data-send="xss">Script in a comment</button><button type="button" data-send="path">Ask for /etc/passwd</button><button type="button" data-send="odd">Something odd</button><button type="button" data-send="bad">Use a known bad address</button></div>
+            <p class="say" id="ipsSay" role="status">Clean record. Send something.</p><button type="button" class="btn" id="ipsNew" hidden>Come back from a new address</button></div>
+        </div>
+        <div class="facts">
+          <div><h4>In the traffic</h4><ul><li>Reads HTTP, DNS, SSH, TLS, FTP, Telnet, SMTP and database traffic.</li><li>Captures packets in the kernel with eBPF. Blocks with nftables or XDP.</li><li>Checks addresses against public threat feeds.</li><li>If the models are slow or down, the rules carry on without them.</li></ul></div>
+          <div><h4>Around the app</h4><ul><li>Takes a ZIP or a GitHub repository, works out the framework, and builds it in a container.</li><li>Scans it for malware, leaked secrets and vulnerable dependencies, then attacks it while it runs.</li><li>Puts a separate engine in front of every app it deploys.</li></ul></div>
+          <div><h4>My part, and what's left</h4><ul><li>About two thirds of the project's commits are mine, and about 70% of those on the engine.</li><li>The models learned mostly from synthetic data, so they need real traffic.</li><li>Most GraphQL attacks still get through, and blocking mode hasn't been benchmarked.</li></ul></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="file roseb" id="file-arcanum">
+      <summary><span class="tab">Arcanum</span><span class="strip">Working prototype. TypeScript, React, Node, MongoDB</span></summary>
+      <div class="paper">
+        <div class="fa"><h4>Record now, decrypt later</h4>
+          <p>Someone can save encrypted messages today and wait for a quantum computer to open them. Arcanum is a messenger designed around that threat, with five layers of protection.</p>
+          <p>Until layer 1 is connected, chats use a placeholder key. It shows the design works, and it isn't ready for real secrets.</p>
+          <div class="facts one"><div><h4>Also in it</h4><ul><li>Messages leave the screen after 30 seconds to 10 minutes. You choose.</li><li>The screen covers itself when you switch away.</li></ul></div><div><h4>What's left</h4><ul><li>Connect layers 1 and 5 to live chats.</li><li>Build the Android version, where nearby phones pass messages without internet. It's only a sketch so far.</li></ul></div></div></div>
+        <ol class="layers">
+          <li><b>Key exchange</b><span>Kyber-768 and ECDH together, so an attacker has to break both. Keys are made at sign-up.</span><em class="todo">Not connected to chats yet</em></li>
+          <li><b>Device key</b><span>Mixes both devices' MAC addresses into the key. Those can be copied, so it only adds to layer 1.</span><em>Runs in chats</em></li>
+          <li><b>Check each other</b><span>Each person types the other's secret. The chat stays hidden until both have.</span><em>Runs in chats</em></li>
+          <li><b>AES-256-GCM</b><span>Encrypts the message again and refuses anything that was changed on the way.</span><em>Runs in chats</em></li>
+          <li><b>Groups</b><span>A group key that moves forward, so an old key can't be worked out from a new one.</span><em class="todo">Written, not connected</em></li>
+        </ol>
+        <div class="play2">
+          <div class="how"><h4>Wrap a message</h4><p>This runs layers 2 and 4 on your own text, with real encryption in your browser. A random secret stands in for layer 1.</p><p>Flip one bit, then try to open it.</p></div>
+          <div class="rig"><form id="wrap" class="row"><label for="wrapText" class="sr">Message to encrypt</label><input id="wrapText" maxlength="60" value="Meet me on the roof" autocomplete="off"><button class="btn">Wrap it</button></form>
+            <dl class="wraps"><dt>After layer 2</dt><dd id="wrapOne">Nothing yet</dd><dt>After layer 4</dt><dd id="wrapTwo">Nothing yet</dd></dl>
+            <div class="sends"><button type="button" id="wrapFlip" disabled>Flip one bit</button><button type="button" id="wrapOpen" disabled>Open it</button></div>
+            <p class="say" id="wrapSay" role="status">Write something private.</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="file sunb" id="file-rabbit">
+      <summary><span class="tab">White Rabbit</span><span class="strip">Windows desktop tool. Python, Win32, Whisper, OCR</span></summary>
+      <div class="paper">
+        <div class="fa"><h4>Eyes on the target, hands on the keys</h4>
+          <p>A pentest means a dozen windows and a list in your head. White Rabbit floats on top of them, reads what's on screen, keeps the list, and listens for commands.</p>
+          <p>Speech and text recognition run on your own PC. The voice models are downloaded once, on first launch.</p></div>
+        <ol class="layers">
+          <li><b>Ask the window</b><span>Normal Windows programs hand over their text when asked, with no screenshot needed.</span></li>
+          <li><b>Look at the window</b><span>Browsers and virtual machines don't, so it takes a picture in memory and reads that too.</span></li>
+          <li><b>Fix dark terminals</b><span>If the picture is mostly dark, it's inverted, sharpened and enlarged first. Light text on black is hard to read.</span></li>
+        </ol>
+        <div class="play2">
+          <div class="how"><h4>Mumble at it</h4><p>Speech recognition mishears things, so it looks for the closest of 14 commands and acts at 70% or better. This is the same matching. Type what the microphone heard.</p><div class="goals"><p>Pentest goals</p><ul id="goals"></ul></div></div>
+          <div class="rig"><form id="talk" class="row"><label for="talkText" class="sr">What the microphone heard</label><input id="talkText" maxlength="60" value="ad goal scan ports" autocomplete="off"><button class="btn">Say it</button></form>
+            <div class="sends"><button type="button" data-say="please reed screen">please reed screen</button><button type="button" data-say="lost goals">lost goals</button><button type="button" data-say="open the pod bay doors">open the pod bay doors</button></div>
+            <p class="heard" id="talkHeard">Listening</p><p class="say" id="talkSay" role="status">Say something.</p></div>
+        </div>
+      </div>
+    </details>
+  </div></div>
+  <div class="band sunb stash" id="stash"><div class="in">
+    <a class="lockers" href="https://github.com/SURAJ16S" target="_blank" rel="noopener" aria-label="Open my GitHub"><svg viewBox="0 0 690 270" aria-hidden="true"><path fill="#190819" d="M10 246h670v24H10z"/><g transform="translate(20 36)"><path fill="#190819" d="M0 0h150v210H0z"/><path fill="#ffd23f" d="M20 200l20-90h70l20 90z"/><path fill="#cf3019" d="M52 110q22-44 46 0z"/><g class="ld"><path fill="#f2472d" d="M0 0h150v210H0z"/><path fill="#2a0f2c" d="M24 26h70v8H24zM24 44h70v8H24zM24 62h70v8H24z"/><circle cx="122" cy="112" r="13" fill="#2a0f2c"/><circle cx="122" cy="112" r="5" fill="#ffd23f"/><text x="24" y="182" font-size="46">S1</text></g></g><g transform="translate(186 36)"><path fill="#190819" d="M0 0h150v210H0z"/><path fill="#a9dfcb" d="M34 200v-96h82v96z"/><path fill="#0e6f6c" d="M46 118h58v12H46zM46 140h40v12H46z"/><g class="ld"><path fill="#0e6f6c" d="M0 0h150v210H0z"/><path fill="#2a0f2c" d="M24 26h70v8H24zM24 44h70v8H24zM24 62h70v8H24z"/><circle cx="122" cy="112" r="13" fill="#2a0f2c"/><circle cx="122" cy="112" r="5" fill="#ffd23f"/><text x="24" y="182" font-size="46">UR</text></g></g><g transform="translate(352 36)"><path fill="#190819" d="M0 0h150v210H0z"/><circle cx="75" cy="150" r="46" fill="#ffb0b5"/><circle cx="75" cy="150" r="19" fill="#8a1c5c"/><g class="ld"><path fill="#8a1c5c" d="M0 0h150v210H0z"/><path fill="#2a0f2c" d="M24 26h70v8H24zM24 44h70v8H24zM24 62h70v8H24z"/><circle cx="122" cy="112" r="13" fill="#2a0f2c"/><circle cx="122" cy="112" r="5" fill="#ffd23f"/><text x="24" y="182" font-size="46">AJ</text></g></g><g transform="translate(518 36)"><path fill="#190819" d="M0 0h150v210H0z"/><path fill="#fff0dc" d="M26 200l12-108 82 14-8 94z"/><path stroke="#f2472d" stroke-width="7" fill="none" d="M44 126l58 10M42 148l58 10M40 170l40 8"/><g class="ld"><path fill="#33307f" d="M0 0h150v210H0z"/><path fill="#2a0f2c" d="M24 26h70v8H24zM24 44h70v8H24zM24 62h70v8H24z"/><circle cx="122" cy="112" r="13" fill="#2a0f2c"/><circle cx="122" cy="112" r="5" fill="#ffd23f"/><text x="24" y="182" font-size="46">6S</text></g></g></svg></a>
+    <div><h3>The stash house</h3><p>The rest of the haul is on GitHub, in lockers anyone can open. The source is there, and so is every wrong turn along the way. Go through it and check my story.</p><a class="btn" href="https://github.com/SURAJ16S" target="_blank" rel="noopener">Open my GitHub</a></div>
+  </div></div>
+  <div class="band nextjob dark" id="next"><div class="in">
+    <div class="tease"><h3>The next job</h3><p>Something big is coming. It took the whole crew to get it through the gate.</p><p class="when">Early 2027</p><button type="button" class="btn" id="nextTry" hidden>Try the lock</button><p id="nextSay" role="status"></p></div>
+    <div class="art"><svg viewBox="0 0 1240 640" aria-hidden="true" id="nextArt"><defs><clipPath id="torch"><circle cx="0" cy="0" r="120" id="torchDot"/></clipPath></defs>
+<path fill="#33307f" d="M0 0h1240v640H0z"/><circle cx="1050" cy="150" r="92" fill="#ffd23f"/><path fill="#241f5e" d="M0 330h90V210h120v80h60V150h80v180h560V230h110v90h70V180h90v110h60v350H0z"/>
+<g class="heap"><path fill="#5c1026" d="M190 560L236 250Q300 92 470 120Q560 20 700 84Q850 40 910 190Q1010 250 1040 560Z"/><path fill="#430a1d" d="M300 560l62-330q30 160-8 330zM470 120q40 210 6 440h50q22-260-56-440zM700 84q-24 230 40 476h54Q720 320 700 84zM910 190q-46 180 10 370h46q-46-190-56-370z"/><g fill="none" stroke="#190819" stroke-width="13"><path d="M214 400q400 96 812 0M300 176q190 210 330 390M880 130Q760 330 560 566"/></g><g clip-path="url(#torch)"><path fill="#fff0dc" d="M0 0h1240v640H0z" opacity=".25"/><path fill="#f2472d" d="M190 560L236 250Q300 92 470 120Q560 20 700 84Q850 40 910 190Q1010 250 1040 560Z"/><path fill="#cf3019" d="M300 560l62-330q30 160-8 330zM470 120q40 210 6 440h50q22-260-56-440zM700 84q-24 230 40 476h54Q720 320 700 84zM910 190q-46 180 10 370h46q-46-190-56-370z"/><g fill="none" stroke="#2a0f2c" stroke-width="13"><path d="M214 400q400 96 812 0M300 176q190 210 330 390M880 130Q760 330 560 566"/></g><text x="616" y="330" text-anchor="middle" font-size="98" fill="#fff0dc">EARLY</text><text x="616" y="452" text-anchor="middle" font-size="132" fill="#ffd23f">2027</text></g>
+<g class="lock"><path fill="none" stroke="#fff0dc" stroke-width="15" d="M584 494v-32a32 32 0 0 1 64 0v32"/><path fill="#ffd23f" d="M560 490h112v90H560z"/><circle cx="616" cy="528" r="13" fill="#2a0f2c"/><path fill="#2a0f2c" d="M610 530h12v30h-12z"/></g></g>
+<path fill="#190819" d="M0 566h1240v74H0z"/><g transform="translate(120 452)"><path fill="#2a0f2c" d="M0 118L10 40q22-24 46 0l12 78zM12 24a22 22 0 1 1 44 0z"/><path fill="#f2472d" d="M13 18h43v9H13z"/><path fill="#ffd23f" d="M62 52h30v11H62z"/><circle cx="34" cy="26" r="17" fill="#ffd9b8"/><path fill="#2a0f2c" d="M17 20h34v9H17zM10 14q24-26 48 0z"/></g></svg></div>
+  </div></div>
+  <div class="band magb dark"><div class="in job" id="job4" data-room="4">
     <div class="brief"><h3>Job one: someone else's file</h3><p>The building gave you a visitor badge, number 1042. Its staff API checks that you're logged in. It never checks whose record you're asking for.</p><p>Find the record that can see the vault code.</p><ul class="hints"></ul><div class="help"></div>
-      <div class="finding" hidden><span class="digit">4</span><h4>Broken object level authorisation</h4><p>API1:2023, CWE-639. I fixed this bug class at Sartthi before launch.</p><p><b>Fix:</b> check ownership on the server for every object, every request.</p></div></div>
+      <div class="finding" hidden><span class="digit">4</span><h4>Broken object level authorisation</h4><p>API1:2023, CWE-639. The server knew who I was and never asked whether that record was mine.</p><p><b>Fix:</b> check ownership on the server for every object, every request.</p></div></div>
     <div class="rig"><form id="idor" class="row url"><label for="fileId" class="sr">Badge number in the request</label><span>GET /api/staff/</span><input id="fileId" inputmode="numeric" maxlength="6" value="1042" autocomplete="off"><button class="btn">Send</button></form><pre id="idorOut" aria-live="polite"></pre><p class="say" role="status">Logged in as badge 1042.</p></div>
   </div></div>
 </section>
@@ -164,8 +263,8 @@
 
 <!-- FLOOR 3: TOOLS -->
 <section id="tools" data-floor>
-  <div class="band sunb"><div class="in">
-    <div class="floor"><span class="plate" aria-label="Floor 3">3</span><div><h2>The workshop</h2><p>The security tools I reach for, each on its own peg.</p></div></div>
+  <div class="band mintb"><div class="in">
+    <div class="floor has" data-prop="bench"><span class="plate" aria-label="Floor 3">3</span><div><h2>The workshop</h2><p>The security tools I reach for, each on its own peg.</p></div></div>
     <div class="wall" id="wall"></div>
     <h3 class="sub">What I use them for</h3>
     <p class="trade"><span>API penetration testing</span><span>OWASP API Top 10</span><span>Vulnerability assessment</span><span>OSSTMM</span><span>Secure coding</span></p>
@@ -173,7 +272,7 @@
   <div class="band redb"><div class="in job" id="job3" data-room="3">
     <div class="brief"><h3>Job two: pick the lock</h3><p>Five pins. Hold a button to lift its pin and let go when the split between yellow and red meets the dashed line.</p><p>Like a real lock, only one pin binds at a time. The others just spring back until it's their turn.</p><ul class="hints"></ul><div class="help"></div>
       <div class="finding" hidden><span class="digit">4</span><h4>Pin tumbler, standard pins</h4><p>Loose tolerances let each pin be set alone, so one secret became five small ones. Bad passwords leak the same way.</p><p><b>Fix:</b> security pins, tighter tolerances, and an alarm behind the door.</p></div></div>
-    <div class="rig" id="lock"><svg viewBox="0 0 600 330" role="img" aria-label="Cross-section of a five pin lock"><path fill="#43204a" d="M0 0h600v330H0z"/><path fill="#5b2f63" d="M40 160h560v140H40z"/><path fill="#190819" d="M0 238h560l30 20v26H0z"/><g id="pinArt"></g><path stroke="#ffdcd5" stroke-width="3" stroke-dasharray="10 8" d="M0 160h600"/><path id="pick" fill="none" stroke="#ffdcd5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-340 272H88l14-14"/></svg><p class="say" role="status">Try a pin. Find the one that binds.</p><div class="pins" id="pins"></div></div>
+    <div class="rig" id="lock"><svg viewBox="0 0 600 330" role="img" aria-label="Cross-section of a five pin lock"><path fill="#43204a" d="M0 0h600v330H0z"/><path fill="#5b2f63" d="M40 160h560v140H40z"/><path fill="#190819" d="M0 238h560l30 20v26H0z"/><g id="pinArt"></g><path stroke="#fff0dc" stroke-width="3" stroke-dasharray="10 8" d="M0 160h600"/><path id="pick" fill="none" stroke="#fff0dc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-340 272H88l14-14"/></svg><p class="say" role="status">Try a pin. Find the one that binds.</p><div class="pins" id="pins"></div></div>
   </div></div>
 </section>
 
@@ -181,17 +280,18 @@
 
 <!-- FLOOR 2: RECORDS -->
 <section id="records" data-floor>
-  <div class="band plumb"><div class="in">
-    <div class="floor"><span class="plate" aria-label="Floor 2">2</span><div><h2>The records room</h2><p>What's on file about me.</p></div></div>
+  <div class="band indigob dark"><div class="in">
+    <div class="floor has" data-prop="cabinet"><span class="plate" aria-label="Floor 2">2</span><div><h2>The records room</h2><p>What's on file about me.</p></div></div>
     <div class="feats">
-      <div class="big"><b>Top 2%</b>on TryHackMe worldwide, and inside the top 2,500 in India. <a href="https://tryhackme.com/p/suraj2403" target="_blank" rel="noopener">See my profile</a></div>
+      <div class="big"><b>Top 1%</b>on TryHackMe worldwide, and inside the top 2,500 in India. <a href="https://tryhackme.com/p/6u9spl017" target="_blank" rel="noopener">See my profile</a>
+        <div class="thm" data-badge="https://tryhackme.com/badge/t/5b5644610ac701c2f640af09cbe5f916381cc017538b0880a7b58bfa18fe1b4ad9af90583cdd40b67bcb9d864f4d222f/embed?theme=dark"><svg viewBox="0 0 400 172" aria-hidden="true"><path fill="#2a0f2c" d="M0 0h400v172H0z"/><path fill="#43204a" d="M0 172l150-172h70L70 172zM250 172l150-172v96l-66 76z"/><circle cx="82" cy="86" r="52" fill="#ffd23f"/><path fill="#f2472d" d="M64 48h10v80H64z"/><path fill="#f2472d" d="M74 50q18-10 36 0v36q-18-10-36 0z"/><text x="156" y="80" font-family="Dela Gothic One,Arial Black,sans-serif" font-size="29" fill="#fff0dc">6u9spl017</text><text x="156" y="114" font-family="Familjen Grotesk,sans-serif" font-weight="700" font-size="20" fill="#ffd23f">Top 1%, TryHackMe</text></svg></div></div>
       <div class="tall"><div><b>CNSP</b>Certified Network Security Practitioner</div><div><b>Finalist</b>Riverathon national hackathon, Amity University Delhi, 2025&#8209;26</div></div>
       <div class="tall"><div><b>2027</b>B.Tech in Computer Engineering, in progress</div><div><b>NPTEL</b>Top 2% in Employment Communication, top 5% in E-Business</div></div>
     </div>
     <h3 class="sub">Certificates and courses</h3>
     <ul class="drawers"><li><span>CAPIE, Certified API Hacking Expert</span></li><li><span>Offensive Security Junior</span></li><li><span>Wireshark In-Depth</span></li><li><span>Jenkins Hacking Handbook</span></li><li><span>XSS Survival Guide</span></li><li><span>CompTIA IT Fundamentals</span></li><li><span>IP Addressing and Subnetting</span></li><li><span>TryHackMe Pre Security</span></li><li><span>TryHackMe Security 101</span></li><li><span>TryHackMe Web Fundamentals</span></li><li><span>Advent of Cyber 2024</span></li><li><span>Advent of Cyber 2025</span></li></ul>
   </div></div>
-  <div class="band pinkb"><div class="in job" id="job2" data-room="2">
+  <div class="band roseb"><div class="in job" id="job2" data-room="2">
     <div class="brief"><h3>Job three: crack the guard's password</h3><p>You have a leaked hash and ten likely words. Choose how the guard would dress a word up, then run the list.</p><p>The two patterns are the hashes themselves, drawn one tile per character. Change a single letter and the whole quilt changes. When they match, you have it.</p><ul class="hints"></ul><div class="help"></div>
       <div class="finding" hidden><span class="digit">3</span><h4>Fast, unsalted password hash</h4><p>CWE-916. The policy made the password predictable, and SHA-256 made guessing cheap.</p><p><b>Fix:</b> salted Argon2id, and length over forced symbols.</p></div></div>
     <div class="rig"><div class="desk"><p class="note"><b>On the guard's desk</b>A photo of a cat. A mug: "10 years of service, 2009 to 2019".</p><p class="note"><b>On the wall</b>Passwords need a capital letter, a number and a symbol.</p></div>
@@ -205,13 +305,13 @@
 
 <!-- FLOOR 1: STACK -->
 <section id="stack" data-floor>
-  <div class="band redb"><div class="in">
-    <div class="floor"><span class="plate" aria-label="Floor 1">1</span><div><h2>The switch room</h2><p>What I build with. Knowing how it's wired is most of knowing how it breaks.</p></div></div>
+  <div class="band sunb"><div class="in">
+    <div class="floor has" data-prop="plug"><span class="plate" aria-label="Floor 1">1</span><div><h2>The switch room</h2><p>What I build with. Knowing how it's wired is most of knowing how it breaks.</p></div></div>
     <div class="panel"><h3>Web</h3><ul><li>MongoDB</li><li>Express</li><li>React</li><li>Node.js</li><li>JavaScript</li><li>HTML5 and CSS3</li><li>Tailwind</li><li>Bootstrap</li></ul></div>
     <div class="panel"><h3>Languages</h3><ul><li>Python</li><li>Bash</li><li>SQL</li><li>C++</li><li>C</li><li>Java</li></ul></div>
     <div class="panel"><h3>Systems</h3><ul><li>Computer networking</li><li>Linux (Kali, Ubuntu)</li><li>Windows</li><li>DBMS</li><li>Power BI</li></ul></div>
   </div></div>
-  <div class="band sunb"><div class="in job" id="job1" data-room="1">
+  <div class="band tealb dark"><div class="in job" id="job1" data-room="1">
     <div class="brief"><h3>Job four: listen to the wire</h3><p>You're plugged into the office switch. Most of this traffic is encrypted. One old device is still shouting its password.</p><p>Find it, decode it, and type the password.</p><ul class="hints"></ul><div class="help"></div>
       <div class="finding" hidden><span class="digit">8</span><h4>Credentials sent in cleartext</h4><p>CWE-319. Base64 is an encoding. It hides nothing.</p><p><b>Fix:</b> TLS everywhere, including the boring internal boxes.</p></div></div>
     <div class="rig"><div class="caps" id="caps" role="group" aria-label="Captured packets"></div><pre id="pktView" aria-live="polite">Select a packet to read it.</pre><div class="row"><button type="button" class="btn" id="decode" disabled>Decode base64</button></div><form class="row" id="wire"><label for="wirePass" class="sr">Password you found</label><input id="wirePass" placeholder="Password you found" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="btn">Try it</button></form><p class="say" role="status">10 packets captured.</p></div>
@@ -222,17 +322,28 @@
 
 <!-- GROUND: CONTACT -->
 <section id="desk" data-floor>
-  <div class="band pinkb"><div class="in">
-    <div class="floor"><span class="plate" aria-label="Ground floor">G</span><div><h2>The front desk</h2><p>Hiring, or have something you'd like broken on purpose? Leave me a message.</p></div></div>
+  <div class="band peachb"><div class="in">
+    <div class="floor has" data-prop="bell"><span class="plate" aria-label="Ground floor">G</span><div><h2>The front desk</h2><p>Hiring, or have something you'd like broken on purpose? Leave me a message.</p></div></div>
     <div class="desk2">
       <form class="form" id="contact"><label for="cfName">Your name<input id="cfName" autocomplete="name" required maxlength="80"></label><label for="cfEmail">Your email<input id="cfEmail" type="email" autocomplete="email" required maxlength="120"></label><label for="cfMsg">Message<textarea id="cfMsg" required maxlength="1500"></textarea></label><div><button class="btn">Write the email</button></div><small id="cfNote" role="status">This opens your own mail app with the message filled in. Nothing is sent from this page.</small></form>
-      <ul class="ways"><li><span>Email</span><a href="mailto:surajbagul240305@gmail.com">surajbagul240305<wbr>@gmail.com</a></li><li><span>Phone</span><a href="tel:+918149196845">+91 8149196845</a></li><li><span>LinkedIn</span><a href="https://linkedin.com/in/suraj-bagul-24O3/" target="_blank" rel="noopener">suraj-bagul-24O3</a></li><li><span>GitHub</span><a href="https://github.com/SURAJ16S" target="_blank" rel="noopener">SURAJ16S</a></li><li><span>TryHackMe</span><a href="https://tryhackme.com/p/suraj2403" target="_blank" rel="noopener">suraj2403</a></li></ul>
+      <ul class="ways"><li><span>Email</span><a href="mailto:surajbagul240305@gmail.com">surajbagul240305<wbr>@gmail.com</a></li><li><span>Phone</span><a href="tel:+918149196845">+91 8149196845</a></li><li><span>LinkedIn</span><a href="https://linkedin.com/in/suraj-bagul-24O3/" target="_blank" rel="noopener">suraj-bagul-24O3</a></li><li><span>GitHub</span><a href="https://github.com/SURAJ16S" target="_blank" rel="noopener">SURAJ16S</a></li><li><span>TryHackMe</span><a href="https://tryhackme.com/p/6u9spl017" target="_blank" rel="noopener">6u9spl017</a></li></ul>
     </div>
   </div></div>
-  <div class="band plumb dark"><div class="in job" id="job0" data-room="0">
+  <div class="band violetb dark"><div class="in job" id="job0" data-room="0">
     <div class="brief"><h3>Job five: talk past the door</h3><p>The basement door has a login, and it pastes whatever you type straight into its query. You can watch it happen.</p><p>You don't have a password. You don't need one.</p><ul class="hints"></ul><div class="help"></div>
       <div class="finding" hidden><span class="digit">0</span><h4>SQL injection</h4><p>CWE-89. Your input stopped being data and became part of the question.</p><p><b>Fix:</b> parameterised queries. Always, even for the basement.</p></div></div>
     <div class="rig"><form class="login" id="sqli"><label for="sqlU">Username<input id="sqlU" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="80"></label><label for="sqlP">Password<input id="sqlP" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="80"></label><div><button class="btn">Log in</button></div></form><pre id="sqlView" aria-label="Query being built"></pre><div class="tree" id="treeBox"></div><p class="key"><span><i></i>Treated as data</span><span><i class="hot"></i>Your input, running as code</span></p><p class="say" role="status">Door locked. Two accounts exist: night_guard and admin.</p></div>
+  </div></div>
+</section>
+
+<div class="slab" data-scene="metro" aria-hidden="true"></div>
+
+<!-- BELOW GROUND: ARCADE -->
+<section id="arcade" data-floor>
+  <div class="band midb dark"><div class="in">
+    <div class="floor has" data-prop="token"><span class="plate" aria-label="Below ground">A</span><div><h2>The arcade</h2><p>Six machines, each built around one real technique. You don't need them for the vault. Beat all six anyway.</p></div></div>
+    <div class="cabs" id="cabs" role="group" aria-label="Arcade machines"></div>
+    <div class="job stage" id="stage" hidden tabindex="-1"></div>
   </div></div>
 </section>
 
@@ -242,7 +353,7 @@
 <section id="vault" data-floor>
   <div class="band nightb dark"><div class="in">
     <div class="vault" id="vaultBox">
-      <svg viewBox="0 0 520 520" role="img" aria-label="Round vault door"><circle cx="260" cy="260" r="236" fill="#43204a"/><circle cx="260" cy="260" r="206" fill="#ffd23f"/><g aria-hidden="true"><path fill="#f2472d" d="M87 372A206 206 0 0 0 433 372z"/><path fill="#2a0f2c" d="M170 204h80l16 22h84v146H170z"/><path fill="#ffdcd5" d="M188 188h144v120H188z"/><path fill="#2a0f2c" d="M204 208h112v8H204zM204 228h90v8h-90zM204 248h104v8H204z"/><path fill="#f2472d" d="M162 252h196l-14 120H176z"/><path fill="#ffd23f" d="M248 292h24v46h-24z"/></g>
+      <svg viewBox="0 0 520 520" role="img" aria-label="Round vault door"><circle cx="260" cy="260" r="236" fill="#43204a"/><circle cx="260" cy="260" r="206" fill="#ffd23f"/><g aria-hidden="true"><path fill="#f2472d" d="M87 372A206 206 0 0 0 433 372z"/><path fill="#2a0f2c" d="M170 204h80l16 22h84v146H170z"/><path fill="#fff0dc" d="M188 188h144v120H188z"/><path fill="#2a0f2c" d="M204 208h112v8H204zM204 228h90v8h-90zM204 248h104v8H204z"/><path fill="#f2472d" d="M162 252h196l-14 120H176z"/><path fill="#ffd23f" d="M248 292h24v46h-24z"/></g>
         <g id="door"><circle cx="260" cy="260" r="208" fill="#f2472d"/><path fill="#cf3019" d="M260 52a208 208 0 0 1 0 416c70-50 110-126 110-208S330 102 260 52z"/><circle cx="260" cy="260" r="150" fill="none" stroke="#2a0f2c" stroke-width="9"/><g id="bolts" fill="#2a0f2c"></g><g id="wheel"><circle cx="260" cy="260" r="76" fill="none" stroke="#ffd23f" stroke-width="17"/><path stroke="#ffd23f" stroke-width="15" stroke-linecap="round" d="M260 150v220M165 205l190 110M355 205L165 315"/><circle cx="260" cy="260" r="27" fill="#2a0f2c"/></g></g>
       </svg>
       <div><div class="floor"><span class="plate" aria-label="Basement">B</span><h2>The vault</h2></div>
@@ -256,7 +367,7 @@
       <div class="tag"><label for="alias">Name for your pass<input id="alias" maxlength="18" autocomplete="off" placeholder="Anonymous"></label><button type="button" class="btn" id="passBtn">Download your pass</button><a class="btn line" id="tellMe" href="mailto:surajbagul240305@gmail.com?subject=I%20opened%20the%20vault">Tell Suraj you got in</a></div>
     </div>
   </div></div>
-  <div class="band redb getaway"><div class="in" id="getaway">
+  <div class="band petrolb dark getaway"><div class="in" id="getaway">
     <div class="ghead"><div><h2>The getaway</h2><p>You still have to leave. Collect the three pages every finding needs, then reach the way out. Guards only see what their torches light up, so use the walls and crates.</p></div><ul id="pages"><li>Proof</li><li>Impact</li><li>Fix</li></ul></div>
     <div class="play"><canvas id="yard" tabindex="0" role="img" aria-label="Top-down stealth game. Move with the arrow keys or WASD, or press and hold where you want to walk."></canvas>
     <div class="gbar"><button type="button" class="btn" id="run">Start the getaway</button><p class="say" role="status">Arrow keys or WASD. On a touchscreen, hold where you want to walk.</p></div></div>
@@ -279,5 +390,9 @@
 <script src="assets/music.js"></script>
 <script src="assets/jobs.js"></script>
 <script src="assets/getaway.js"></script>
+<script src="assets/arcade.js"></script>
+<script src="assets/files.js"></script>
+<script src="assets/next.js" defer></script>
+<script src="assets/worlds/switch.js"></script>
 </body>
 </html>

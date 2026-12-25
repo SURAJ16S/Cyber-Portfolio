@@ -171,7 +171,7 @@ function sha256(text) {
   const WORDS = ['password', 'dragon', 'letmein', 'cricket', 'monday', 'coffee', 'biscuit', 'security', 'welcome', 'midnight'];
   const TARGET = '578c70ae4ce53dab7b3e8a2eac0f82b70a0f7035a0afe8d77aec6ef989dbc260';
   /* Draw a hash as an 8 by 8 quilt: each hex digit picks a shape and its colours. */
-  const CLOTH = ['#f2472d', '#ffd23f', '#ffdcd5', '#7a3a78'];
+  const CLOTH = ['#f2472d', '#ffd23f', '#fff0dc', '#0e6f6c'];
   const quilt = (svg, hex) => {
     svg.replaceChildren();
     [...hex].forEach((h, i) => {
@@ -455,7 +455,7 @@ const TinySQL = {
     const n = Job.cracked(), [rank, next] = Job.rank(), many = (k, w) => `${k || 'no'} ${w}${k === 1 ? '' : 's'}`;
     $('#rank').textContent = rank;
     $('#rankNext').textContent = next;
-    $('#debriefText').textContent = `You opened the vault in ${clock(Job.s.time)} and cracked ${n} of 5 rooms yourself, with ${many(Job.s.hints, 'hint')} and ${many(Job.s.slips, 'wrong move')}. This is how I like to work: find it, prove it, then say exactly how to fix it.`;
+    $('#debriefText').textContent = `You opened the vault in ${clock(Job.s.time)} and cracked ${n} of 5 rooms yourself, with ${many(Job.s.hints, 'hint')} and ${many(Job.s.slips, 'wrong move')}. This is how I like to work: find it, prove it, then say exactly how to fix it.${Job.beaten() ? ` You also beat ${Job.beaten()} of ${MACHINES.length} arcade machines.` : ''}`;
     $('#findings').replaceChildren(...ROOMS.map(r => {
       const tr = document.createElement('tr');
       const how = { cracked: 'You cracked it', favour: 'Called in a favour' }[Job.s.solved[r.id]] || 'You walked past it';
@@ -486,24 +486,25 @@ const TinySQL = {
     const fill = (col, pts) => { g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.fill(); };
     const disc = (col, x, y, r) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
     const box = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
-    box('#f2472d', 0, 0, 1200, 630);
-    disc('#ffb4a2', 930, 300, 230);
-    box('#43204a', 830, 120, 220, 510);
-    fill('#190819', [[1050, 120], [1110, 146], [1110, 630], [1050, 630]]);
+    box('#2e1250', 0, 0, 1200, 630);
+    [['#47175a', 900], ['#641a5e', 720], ['#8a1c5c', 590], ['#b8224f', 480], ['#e8412f', 390], ['#f97b2f', 320], ['#ffb03a', 262], ['#ffe9a8', 210]].forEach(([c, r]) => disc(c, 930, 300, r));
+    box('#33307f', 830, 120, 220, 510);
+    fill('#191645', [[1050, 120], [1110, 146], [1110, 630], [1050, 630]]);
     box('#2a0f2c', 818, 106, 244, 18);
-    ROOMS.forEach((r, f) => { for (let k = 0; k < 4; k++) box(Job.s.solved[r.id] ? '#ffd23f' : '#190819', 850 + k * 48, 150 + f * 92, 34, 54); });
-    box('#2a0f2c', 0, 560, 780, 70);
-    g.fillStyle = '#2a0f2c';
+    ROOMS.forEach((r, f) => { for (let k = 0; k < 4; k++) box(Job.s.solved[r.id] ? '#ffd23f' : '#14123a', 850 + k * 48, 150 + f * 92, 34, 54); });
+    box('#1c0b30', 0, 560, 780, 70);
+    g.fillStyle = '#fff0dc';
     g.font = '600 32px "Familjen Grotesk", sans-serif';
     g.fillText('The Bagul Job', 64, 92);
     g.save(); g.translate(64, 470); g.rotate(-.04); g.fillStyle = '#ffd23f'; g.font = '40px "Dela Gothic One", sans-serif';
     const rw = g.measureText(Job.rank()[0]).width; g.fillRect(0, -44, rw + 44, 66); g.fillStyle = '#2a0f2c'; g.fillText(Job.rank()[0], 22, 3); g.restore();
+    g.fillStyle = '#fff0dc';
     let size = 104;
-    do { g.font = `${size}px "Dela Gothic One", "Arial Black", sans-serif`; size -= 4; } while (g.measureText(name).width > 690 && size > 30);
+    do { g.font = `${size}px "Dela Gothic One", "Arial Black", sans-serif`; size -= 4; } while (g.measureText(name).width > 640 && size > 30);
     g.fillText(name, 60, 270);
     g.font = '600 38px "Familjen Grotesk", sans-serif';
-    g.fillText(`Opened the vault in ${clock(Job.s.time)}`, 64, 350);
-    g.fillText(`Cracked ${Job.cracked()} of 5 rooms`, 64, 402);
+    g.fillText(`Vault open in ${clock(Job.s.time)}`, 64, 340);
+    g.fillText(`${Job.cracked()} of 5 rooms, ${Job.beaten()} of ${MACHINES.length} machines`, 64, 388);
     g.fillStyle = '#ffd23f';
     g.font = '600 28px "Familjen Grotesk", sans-serif';
     g.fillText('Issued by Suraj Bagul, penetration tester', 64, 605);

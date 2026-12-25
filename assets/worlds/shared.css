@@ -1,0 +1,13 @@
+/* The corner kit: things found, and the sound switch. Colours come from each world. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+.kitbar{--kb:#111;--kb-ink:#fff;--kb-on:#fc0;position:fixed;right:14px;bottom:14px;z-index:30;display:flex;align-items:flex-end;gap:6px;font-size:15px;line-height:1.35;max-width:calc(100vw - 28px)}
+.kitbar button,.quest summary{min-height:44px;padding:0 15px;border:0;background:var(--kb);color:var(--kb-ink);font:inherit;font-weight:700;cursor:pointer;border-radius:var(--kb-r,0);display:flex;align-items:center;gap:9px}
+.quest summary{list-style:none}.quest summary::-webkit-details-marker{display:none}.quest summary span{color:var(--kb-on)}
+.snd::before{content:"";width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}.snd[aria-pressed=true]::before{background:var(--kb-on);box-shadow:none}
+.quest[open]{width:min(340px,calc(100vw - 28px));background:var(--kb);color:var(--kb-ink);border-radius:var(--kb-r,0);max-height:min(70svh,560px);overflow:auto}.quest ol{padding:4px 16px 4px;list-style:none}.snd,.snd::before{flex:none}.quest li{padding:7px 0 7px 26px;position:relative;color:color-mix(in srgb,var(--kb-ink) 78%,transparent)}
+.quest li::before{content:"";position:absolute;left:2px;top:12px;width:11px;height:11px;border:2px solid currentColor;border-radius:50%}.quest .got{color:var(--kb-ink);font-weight:700}.quest .got::before{background:var(--kb-on);border-color:var(--kb-on)}
+.quest>button{text-decoration:underline;font-weight:400!important}
+.news{position:absolute;right:0;bottom:54px;width:max-content;max-width:min(400px,calc(100vw - 28px));padding:12px 16px;background:var(--kb-on);color:var(--kb);font-weight:700;border-radius:var(--kb-r,0);transform:translateY(20px);opacity:0;pointer-events:none;transition:.3s}.news.up{transform:none;opacity:1}
+@media(max-width:560px){.kitbar{right:8px;bottom:8px;font-size:14px}.quest summary,.kitbar button{padding-inline:11px}.quest:not([open]) summary b{position:absolute;clip-path:inset(50%)}}
+@media print{.kitbar{display:none}}

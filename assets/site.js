@@ -14,9 +14,11 @@ const ROOMS = [
 ];
 const STASH = ['flag{view_source_is_recon}', 'flag{console_is_a_backdoor}', 'flag{always_bring_a_torch}', 'flag{root_shell_granted}'];
 
+const MACHINES = ['keypad', 'painting', 'mail', 'wall', 'stack', 'cipher'];
+
 const Job = {
   key: 'bagul-job',
-  s: { solved: {}, stash: [], start: 0, time: 0, open: false, hints: 0, slips: 0, out: -1 },
+  s: { solved: {}, stash: [], start: 0, time: 0, open: false, hints: 0, slips: 0, out: -1, arcade: {} },
   load() {
     try {
       const d = JSON.parse(localStorage.getItem(this.key));
@@ -29,15 +31,17 @@ const Job = {
       this.s.hints = Number(d.hints) || 0;
       this.s.slips = Number(d.slips) || 0;
       this.s.out = Number.isInteger(d.out) ? d.out : -1;
+      MACHINES.forEach(m => { const v = d.arcade?.[m]; if (Number.isFinite(v)) this.s.arcade[m] = v; });
     } catch { /* private mode or damaged save: start fresh */ }
   },
   save() { try { localStorage.setItem(this.key, JSON.stringify(this.s)); } catch { /* storage blocked */ } },
   count() { return Object.keys(this.s.solved).length; },
   cracked() { return Object.values(this.s.solved).filter(v => v === 'cracked').length; },
+  beaten() { return Object.keys(this.s.arcade).length; },
   /* Rank, and the one thing that would raise it. */
   rank() {
     const n = this.cracked(), { hints, out } = this.s;
-    if (n === 5 && !hints && out === 0) return ['Ghost', 'Nobody will ever know you were here.'];
+    if (n === 5 && !hints && out === 0) return this.beaten() === MACHINES.length ? ['Phantom', 'Even the cat has no idea you were here.'] : ['Ghost', 'Beat all six arcade machines to become a Phantom.'];
     if (n === 5 && !hints) return ['Master thief', out < 0 ? 'Finish the getaway unseen to become a Ghost.' : 'Get away without being spotted to become a Ghost.'];
     if (n === 5) return ['Cat burglar', 'Crack all five without hints to rank higher.'];
     if (n >= 3) return ['Safe cracker', `Crack ${5 - n} more yourself to rank higher.`];
@@ -70,7 +74,8 @@ const Job = {
       $('.finding', job).hidden = !got;
       $('.help', job).hidden = got;
     });
-    $$('#lift a')[6].classList.toggle('done', this.s.open);
+    $('#lift a[href="#arcade"]').classList.toggle('done', this.beaten() === MACHINES.length);
+    $('#lift a[href="#vault"]').classList.toggle('done', this.s.open);
     Hero.set(this.count(), this.s.open);
     $('#stashCount').textContent = `Hidden stashes: ${this.s.stash.length} of ${STASH.length}`;
     if (!this.s.open) $('#vaultSay').textContent = `You have ${this.count()} of 5 digits.`;
@@ -97,7 +102,7 @@ function toast(msg) {
 }
 /* Wrong moves go on the record, until the vault is open. */
 function say(job, msg, mood = '') {
-  if (mood === 'bad' && !Job.s.open && job.id !== 'getaway') { Job.s.slips++; Job.save(); }
+  if (mood === 'bad' && !Job.s.open && job.dataset.room) { Job.s.slips++; Job.save(); }
   const el = $('.say', job);
   el.textContent = msg;
   el.className = 'say ' + mood;
@@ -137,7 +142,7 @@ for (let i = 0; i < 12; i++) {
 }
 
 /* The tool wall: name, job, drawing on a 100 unit peg. P plum, R red, K pink. */
-const P = '#2a0f2c', R = '#f2472d', K = '#ffdcd5';
+const P = '#2a0f2c', R = '#f2472d', K = '#fff0dc';
 const TOOLS = [
   ['Burp Suite', 'Intercepts web traffic', `<path fill="${P}" d="M42 8h16v84H42z"/><path fill="${R}" d="M2 24h30V12l20 20-20 20V40H2zM98 60H68V48L48 68l20 20V76h30z"/>`],
   ['Nmap', 'Maps hosts and ports', `<path fill="${P}" d="M2 50q48-54 96 0-48 54-96 0z"/><circle cx="50" cy="50" r="20" fill="${K}"/><circle cx="50" cy="50" r="10" fill="${R}"/>`],
@@ -223,9 +228,9 @@ $('#contact').addEventListener('submit', e => {
     (on ? cmd : btn).focus({ preventScroll: true });
   };
   const goTo = id => $(id).scrollIntoView();
-  const FLOORS = { r: '#roof', roof: '#roof', 4: '#work', 3: '#tools', 2: '#records', 1: '#stack', g: '#desk', b: '#vault', vault: '#vault' };
+  const FLOORS = { r: '#roof', roof: '#roof', 4: '#work', 3: '#tools', 2: '#records', 1: '#stack', g: '#desk', a: '#arcade', arcade: '#arcade', b: '#vault', vault: '#vault' };
   const COMMANDS = {
-    help: () => out('whoami      who I am\nabout       what I want\nskills      what I can do\ncerts       what I have passed\nls          list projects\nopen NAME   jump to a project\ngo FLOOR    r 4 3 2 1 g b\ncode        digits so far\nrank        your standing\nstash       hidden flags\nsubmit FLAG hand one in\nresume      ask for my resume\nclear       wipe the log'),
+    help: () => out('whoami      who I am\nabout       what I want\nskills      what I can do\ncerts       what I have passed\nls          list projects\nopen NAME   jump to a project\ngo FLOOR    r 4 3 2 1 g a b\narcade      list the machines\nplay NAME   start a machine\ncode        digits so far\nrank        your standing\nstash       hidden flags\nsubmit FLAG hand one in\nresume      ask for my resume\nclear       wipe the log'),
     whoami: () => out('You: an intruder with good taste.\nMe: Suraj Bagul, penetration tester and full-stack developer, B.Tech CE 2027.'),
     about: () => out('I want a penetration testing role, finding holes and hardening systems before someone finds them the hard way.'),
     skills: () => out('Pentesting and recon, security tooling, MERN, Python, Bash, SQL, C, C++, Java, Linux, networking, DBMS, Power BI.'),
@@ -240,9 +245,11 @@ $('#contact').addEventListener('submit', e => {
       requestAnimationFrame(() => hit.classList.add('hit'));
       out(`Found ${$('h3,strong', hit).textContent}.`);
     },
-    go: arg => FLOORS[arg.toLowerCase()] ? goTo(FLOORS[arg.toLowerCase()]) : out('Floors: r 4 3 2 1 g b', 'no'),
+    go: arg => FLOORS[arg.toLowerCase()] ? goTo(FLOORS[arg.toLowerCase()]) : out('Floors: r 4 3 2 1 g a b', 'no'),
     code: () => out(ROOMS.map(r => Job.s.solved[r.id] ? r.digit : '?').join(' ')),
     rank: () => out(Job.rank().join('. ')),
+    arcade: () => out(MACHINES.map(m => `${m.padEnd(10)}${m in Job.s.arcade ? 'beaten' : 'not beaten yet'}`).join('\n')),
+    play: arg => { const m = arg && MACHINES.find(x => x.startsWith(arg.toLowerCase())); if (m) { out(`Coin in. Starting ${m}.`); Arcade.open(m); } else out(`Machines: ${MACHINES.join(', ')}`, 'no'); },
     stash: () => out(`${Job.s.stash.length} of ${STASH.length} found.\n1. Read the page source.\n2. Check the browser console.\n3. Shine the torch on floor 1.\n4. An old arcade cheat code.`),
     submit: arg => {
       const r = Job.stash(arg.trim());
@@ -286,6 +293,17 @@ $('#contact').addEventListener('submit', e => {
     if (step === CHEAT.length) { step = 0; toast(Job.stash(STASH[3]) === 'new' ? `Cheat code accepted. ${STASH[3]}` : 'You already used that one.'); }
   });
   out('You made it onto the roof. Type help, or ask for a floor: go 4');
+}
+/* TryHackMe's live badge covers the paper one. They refuse to load it on a page opened from a file. */
+if (location.protocol.startsWith('http')) {
+  const box = $('.thm'), f = document.createElement('iframe');
+  f.title = 'Live TryHackMe badge for 6u9spl017';
+  f.loading = 'lazy';
+  f.referrerPolicy = 'no-referrer';
+  f.setAttribute('scrolling', 'no');
+  f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+  f.src = box.dataset.badge;
+  box.append(f);
 }
 console.log('%cYou checked the console. Of course you did.', 'font:700 18px sans-serif;color:#f2472d');
 console.log(`Stash 2 of 4: ${STASH[1]}\nOpen the radio (press /) and type: submit ${STASH[1]}`);
